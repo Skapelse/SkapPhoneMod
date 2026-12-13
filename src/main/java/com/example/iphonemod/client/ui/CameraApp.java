@@ -5,6 +5,7 @@ import com.example.iphonemod.client.camera.CameraManager;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
+
 import java.nio.file.Path;
 
 /** Camera app UI. All coordinates are phone-local (screen is 270 x 560). */
@@ -66,7 +67,7 @@ public final class CameraApp {
         }
 
         // Flash effect
-        long dt = System.currentTimeMillis()- flashStart;
+        long dt = System.currentTimeMillis() - flashStart;
         if (dt < 250) {
             g.fill(VF_X, VF_Y, VF_X + VF_W, VF_Y + VF_H, Ui.alpha(0xFFFFFF, 1f - dt / 250f));
         }
