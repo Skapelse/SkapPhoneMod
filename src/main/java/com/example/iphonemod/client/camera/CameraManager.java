@@ -6,7 +6,6 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.Screenshot;
 import net.minecraft.resources.Identifier;
-import net.minecraft.Util;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -40,7 +39,7 @@ public final class CameraManager {
     /** Called from the world-render event (render thread). */
     public void onWorldRendered() {
         if (!active || pending) return;
-        long now = Util.getMillis();
+        long now = System.currentTimeMillis();
         if (now - lastCapture < INTERVAL_MS) return;
         lastCapture = now;
         pending = true;
