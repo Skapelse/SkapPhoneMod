@@ -5,8 +5,6 @@ import com.example.iphonemod.client.camera.CameraManager;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.Util;
-
 import java.nio.file.Path;
 
 /** Camera app UI. All coordinates are phone-local (screen is 270 x 560). */
@@ -63,12 +61,12 @@ public final class CameraApp {
         g.drawCenteredString(font, "⟲", 225, 476, Ui.WHITE);
 
         // Toast
-        if (!toast.isEmpty() && Util.getMillis() - toastAt < 2000) {
+        if (!toast.isEmpty() && System.currentTimeMillis() - toastAt < 2000) {
             g.drawCenteredString(font, toast, 135, 440, Ui.WHITE);
         }
 
         // Flash effect
-        long dt = Util.getMillis() - flashStart;
+        long dt = System.currentTimeMillis()- flashStart;
         if (dt < 250) {
             g.fill(VF_X, VF_Y, VF_X + VF_W, VF_Y + VF_H, Ui.alpha(0xFFFFFF, 1f - dt / 250f));
         }
@@ -102,14 +100,14 @@ public final class CameraApp {
         if (front) { say("Front camera not implemented yet"); return; }
         Path p = CameraManager.get().savePhoto(Math.max(1f, zoom), (float) VF_W / VF_H);
         if (p != null) {
-            flashStart = Util.getMillis();
+            flashStart = System.currentTimeMillis();
             say("Saved " + p.getFileName());
         } else {
             say("No frame yet");
         }
     }
 
-    private void say(String s) { toast = s; toastAt = Util.getMillis(); PhoneMod.LOGGER.info(s); }
+    private void say(String s) { toast = s; toastAt = System.currentTimeMillis(); PhoneMod.LOGGER.info(s); }
 
     public void onLeave() { CameraManager.get().setActive(false); }
 }
