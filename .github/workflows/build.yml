@@ -21,7 +21,18 @@ jobs:
           gradle-version: 9.2.1
 
       - name: Build
-        run: gradle build
+        run: gradle build --console=plain > build.log 2>&1
+
+      - name: Show errors
+        if: failure()
+        run: grep -n -A12 -E "What went wrong|error:|Could not" build.log | head -80
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
 
       - name: Upload jar
         if: success()
