@@ -21,7 +21,7 @@ jobs:
           gradle-version: 9.2.1
 
       - name: Build
-        run: gradle build --stacktrace
+        run: gradle build
 
       - name: Upload jar
         if: success()
