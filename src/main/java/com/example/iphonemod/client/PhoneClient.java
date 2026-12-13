@@ -6,7 +6,7 @@ import com.example.iphonemod.client.ui.PhoneScreen;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
+import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.world.WorldRenderEvents;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.resources.Identifier;
@@ -22,7 +22,7 @@ public class PhoneClient implements ClientModInitializer {
                 Identifier.fromNamespaceAndPath(PhoneMod.MOD_ID, "main"));
 
         // VERIFY: older Fabric API names this KeyBindingHelper.registerKeyBinding
-        openKey = KeyMappingHelper.registerKeyMapping(
+        openKey = KeyBindingHelper.registerKeyBinding(
                 new KeyMapping("key.iphonemod.open", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_P, category));
 
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
